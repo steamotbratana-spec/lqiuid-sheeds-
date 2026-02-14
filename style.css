@@ -1,0 +1,266 @@
+:root {
+    --excel-green: #217346;
+    --excel-light-green: #e6f2ec;
+    --border-color: #d1d1d1;
+    --grid-line: #e2e2e2;
+    --header-bg: #f3f3f3;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --white: #ffffff;
+    --status-bg: #217346;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f0f0;
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Toolbar & Tabs */
+.excel-toolbar {
+    background: var(--excel-green);
+    color: white;
+    flex-shrink: 0;
+}
+
+.toolbar-top {
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.excel-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.excel-logo .title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #ccc;
+    border-radius: 50%;
+}
+
+.status-indicator.success .dot {
+    background: #00ff00;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+.status-indicator.loading .dot {
+    background: #fff;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+.toolbar-tabs {
+    display: flex;
+    background: var(--excel-green);
+    padding-left: 10px;
+}
+
+.tab {
+    padding: 8px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.tab.active {
+    background: white;
+    color: var(--excel-green);
+}
+
+.tab:not(.active):hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Formula Bar */
+.formula-bar {
+    background: white;
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    padding: 4px;
+    align-items: center;
+}
+
+.cell-address {
+    width: 60px;
+    text-align: center;
+    font-size: 13px;
+    border-right: 1px solid var(--border-color);
+    padding: 2px;
+}
+
+.formula-input {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+}
+
+.fx {
+    color: #999;
+    font-style: italic;
+    font-family: serif;
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.formula-input input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+/* Spreadsheet Grid */
+.spreadsheet-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    overflow: hidden;
+}
+
+.grid-container {
+    flex-grow: 1;
+    overflow: auto;
+    position: relative;
+    background: #fff;
+}
+
+table {
+    border-collapse: collapse;
+    table-layout: auto;
+    min-width: 100%;
+}
+
+/* SheetJS default output styles */
+tr {
+    height: 24px;
+}
+
+th,
+td {
+    border: 1px solid var(--grid-line);
+    padding: 4px 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Excel Style Headers (Row 1) */
+thead tr:first-child th,
+tr:first-child td {
+    background: var(--header-bg);
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Column/Row Headers placeholder look */
+.grid-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 100%;
+    background: var(--header-bg);
+    border-right: 1px solid var(--border-color);
+    z-index: 5;
+}
+
+/* Status Bar */
+.excel-statusbar {
+    background: var(--excel-green);
+    color: white;
+    padding: 3px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.status-right {
+    display: flex;
+    gap: 15px;
+}
+
+.live-tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0 5px;
+    border-radius: 2px;
+}
+
+/* Loader */
+.loader-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.loader {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #eee;
+    border-top: 3px solid var(--excel-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

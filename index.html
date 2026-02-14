@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiquidSheet | Live Excel Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <header class="excel-toolbar">
+        <div class="toolbar-top">
+            <div class="excel-logo">
+                <span class="icon">📗</span>
+                <span class="title">LiquidSheet - Live Viewer</span>
+            </div>
+            <div class="file-info">
+                <span id="file-name">data.xlsx</span>
+                <span class="status-indicator" id="status-badge">
+                    <span class="dot"></span>
+                    <span id="status-text">Ready</span>
+                </span>
+            </div>
+        </div>
+        <div class="toolbar-tabs">
+            <div class="tab active">File</div>
+            <div class="tab">Home</div>
+            <div class="tab">Insert</div>
+            <div class="tab">Data</div>
+            <div class="tab">View</div>
+        </div>
+    </header>
+
+    <main class="spreadsheet-area">
+        <div class="formula-bar">
+            <div class="cell-address">A1</div>
+            <div class="formula-input">
+                <span class="fx">fx</span>
+                <input type="text" readonly value="Live data from spreadsheet">
+            </div>
+        </div>
+
+        <div class="grid-container" id="excel-data-container">
+            <div class="loader-wrapper">
+                <div class="loader"></div>
+                <p>Loading spreadsheet data...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="excel-statusbar">
+        <div class="status-left">Ready</div>
+        <div class="status-right">
+            <span>100%</span>
+            <span class="live-tag">LIVE POLLING</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
